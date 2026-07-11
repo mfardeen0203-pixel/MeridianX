@@ -219,17 +219,25 @@ p.lede { font-size: 19px; color: var(--steel); max-width: 620px; }
 .mobile-panel {
   display: none;
   position: fixed;
-  inset: 84px 0 0 0;
+  top: 84px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(100vh - 84px);
   background: var(--paper);
-  z-index: 99;
+  z-index: 999;
   padding: 20px var(--gutter) 40px;
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 .mobile-panel.open { display: block; }
-.mobile-panel ul { list-style: none; }
+.mobile-panel ul { list-style: none; margin: 0; padding: 0; }
 .mobile-panel li { border-top: 1px solid var(--hairline); }
 .mobile-panel li:last-child { border-bottom: 1px solid var(--hairline); }
 .mobile-panel a { display: block; padding: 20px 0; font-size: 17px; font-weight: 500; }
 .mobile-panel .btn { margin-top: 28px; width: 100%; justify-content: center; }
+body.nav-open { overflow: hidden; }
 
 /* ---------- Hero ---------- */
 
@@ -606,8 +614,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         <span></span><span></span><span></span>
       </button>
     </div>
-  </div>
-  <nav class="mobile-panel">
+  </div></header>
+<nav class="mobile-panel">
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="services.html">Services</a></li>
@@ -617,7 +625,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     </ul>
     <a href="contact.html" class="btn btn-primary">Get a Quote</a>
   </nav>
-</header>
 
 <main>
   <section class="page-header">
@@ -748,9 +755,13 @@ document.addEventListener('DOMContentLoaded', function () {
       panel.classList.toggle('open');
       var expanded = panel.classList.contains('open');
       toggle.setAttribute('aria-expanded', expanded);
+      document.body.classList.toggle('nav-open', expanded);
     });
     panel.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () { panel.classList.remove('open'); });
+      link.addEventListener('click', function () {
+        panel.classList.remove('open');
+        document.body.classList.remove('nav-open');
+      });
     });
   }
 
